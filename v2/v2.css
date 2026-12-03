@@ -261,11 +261,20 @@ svg { width: 1em; height: 1em; flex: none; }
   .hero-copy { display: contents; }
   .hero-h { order: 1; } .hero-sub { display: none; } .demo-wrap { order: 3; margin-top: 28px; } .try { order: 4; }
   .try { margin-top: 28px; }
-  .demo { min-height: 0; font-size: clamp(11px, 3.2vw, 14px); }
-  .d-links { display: none; }
-  .d-h { font-size: 3.6em; }
-  .d-row { grid-template-columns: 1fr; }
+  .demo { min-height: 0; height: clamp(360px, 108vw, 480px); font-size: clamp(11px, 3.3vw, 14px); padding: 16px 18px; border-radius: 16px; }
+  .d-links, .d-foot { display: none; }
+  .d-logo { max-width: 55%; }
+  .d-call { margin-left: auto; }
+  .d-hero { justify-content: flex-start; padding: 1.8em 0 1.2em; overflow: hidden; }
+  .d-h { font-size: 3.1em; }
+  .d-sub { font-size: 1.05em; }
+  .d-row { grid-template-columns: 1fr 1fr; }
   .d-row li:nth-child(n+3) { display: none; }
+  .try { margin-top: 24px; }
+  .trades span { min-height: 40px; padding: 0 15px; font-size: 14.5px; }
+  .gets { margin-top: 48px; gap: 20px; }
+  body { padding-bottom: 84px; }
+  .foot { padding-bottom: 40px; }
   .gets-list { grid-template-columns: 1fr; gap: 16px; }
   .case { margin-top: 72px; }
   .case-media { order: -1; padding-bottom: 12%; }

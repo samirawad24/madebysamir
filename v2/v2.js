@@ -36,7 +36,9 @@
   const top = $(".top"), dock = $(".dock"), start = $("#start");
   const onScroll = () => top.classList.toggle("is-solid", scrollY > 20);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
-  new IntersectionObserver(([e]) => dock.classList.toggle("is-hidden", e.isIntersecting), { threshold: 0.15 }).observe(start);
+  const vis = new Map();
+  const dockIO = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); dock.classList.toggle("is-hidden", [...vis.values()].some(Boolean)); }, { threshold: 0.15 });
+  dockIO.observe(start); dockIO.observe($(".hero-grid"));
 
   /* ---------- Reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
