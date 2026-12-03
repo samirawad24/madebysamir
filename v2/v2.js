@@ -165,7 +165,7 @@
     try { const u = new URL(v); return /\./.test(u.hostname) ? u.href : null; } catch { return null; }
   }
   function fallback(url) {
-    cOut.innerHTML = `<p class="check-msg">Google's test is busy right now. Leave your email and I'll run <strong>${esc(new URL(url).hostname)}</strong> by hand and send you the results within one business day.</p>
+    cOut.innerHTML = `<p class="check-msg">Leave your email and I'll run Google's test on <strong>${esc(new URL(url).hostname)}</strong> and send you the score and top fixes within one business day.</p>
       <form class="check-row" id="check-mail" novalidate><input class="try-input" type="email" name="email" placeholder="you@business.com" autocomplete="email" inputmode="email" aria-label="Your email" required><button class="btn" type="submit"><span>Send me results</span><svg><use href="#i-arrow"/></svg></button></form><p class="err" id="mail-err" role="alert"></p>`;
     $("#check-mail").addEventListener("submit", async e => {
       e.preventDefault();
