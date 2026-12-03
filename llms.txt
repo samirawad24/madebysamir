@@ -1,6 +1,6 @@
 # Made by Awad
 
-> Made by Awad is the web design business of Samir Awad, based in Orlando, Florida. Samir designs and builds websites, online stores, and Google Business Profiles for small businesses across the United States, in English and Spanish.
+> Made by Awad is the web design business of Samir Awad, based in Orlando, Florida. Samir designs and builds websites, online stores, CRMs and business systems, and Google Business Profiles for small businesses across the United States, in English and Spanish.
 
 ## Facts
 
@@ -8,29 +8,28 @@
 - Location: Orlando, Florida, USA
 - Service area: United States, remote over video calls and email
 - Languages: English and Spanish
-- Contact: samir@madebyawad.com
+- Contact: samir@madebyawad.com, (689) 219-1284
 - Website: https://madebyawad.com/
 
 ## Services
 
-- Website design and SEO: fast, mobile-first sites built so Google can read what a business does and where
-- Google Business Profile setup: the listing on Google Maps and in search, with hours, photos, and reviews
-- Online stores: shops customers can browse on a phone, with product photos and clear prices
-- CRMs and business systems for any kind of business: lead and customer tracking, follow-up reminders, booking, automatic texts and emails, sales dashboards, plus forms and business email
-- Meta ads on Facebook and Instagram
-- Social media posting plans and content
+- [Websites](https://madebyawad.com/websites/): custom sites designed for phones first, fast, set up for Google, with forms that text the owner. From $1,500, live in 2 to 3 weeks.
+- [Online stores](https://madebyawad.com/online-stores/): Shopify stores with checkout, Shop Pay, shipping rates and sales tax set up. From $2,800, live in 3 to 4 weeks.
+- [Systems + CRM](https://madebyawad.com/systems/): custom CRMs for any kind of business, with every lead in one place, instant text and email replies, booking, automatic follow-ups and dashboards. From $3,500, live in 3 to 6 weeks.
+- [Google Business Profile](https://madebyawad.com/google-business-profile/): setup, verification and a filled-out listing with a review link and QR code. $350 one time.
+- Care plan: hosting, updates, small edits and a monthly check. $99 a month.
+- Growth plan: the care plan plus weekly Google posts, review replies and a monthly report. $249 a month.
 
 ## Pricing
 
-Each project is quoted in a written proposal after a first call. The proposal sets the price, the deposit, and the payment schedule, and work starts once the client approves it. Domain names and software subscriptions are billed to the client by those companies.
+The prices above are starting prices. Each project gets a written quote with the full price, the deposit and the payment schedule before any work starts. Domain names and software subscriptions, like Shopify plans or texting services, are billed to the client by those companies.
 
 ## Process
 
-1. Talk: a call about the business, its customers, and the goal (calls, bookings, or orders)
-2. Plan: the client sees the direction before any build work
-3. Build: mobile-first, with SEO set up from the first page
-4. Test: checked on real phones, speed tuned, copy tightened
-5. Launch: live on the client's domain and connected to Google
+1. Call: 15 minutes about the business, its customers and what the site or system needs to do
+2. Quote: a written price, page list and timeline within two days
+3. Build: the client watches it take shape on a private link and sends changes as it goes
+4. Launch: the domain gets connected, Google gets set up, and Samir stays on for edits
 
 ## Client work
 
@@ -40,8 +39,12 @@ Each project is quoted in a written proposal after a first call. The proposal se
 
 ## Pages
 
-- [Home](https://madebyawad.com/): work, services, process, about, FAQ, contact form
+- [Home](https://madebyawad.com/): a sample website built live for your business name, client work, starting prices, a free site speed check, FAQ and contact form
+- [Work](https://madebyawad.com/work/): live client sites
+- [About](https://madebyawad.com/about/): Samir Awad's background
+- [Contact](https://madebyawad.com/contact/): project form, phone and email
 - [Privacy Policy](https://madebyawad.com/privacy.html)
+- [Cookie Policy](https://madebyawad.com/cookies.html)
 - [Terms of Use](https://madebyawad.com/terms.html)
 - [Refund Policy](https://madebyawad.com/refunds.html)
 - [Accessibility](https://madebyawad.com/accessibility.html)
