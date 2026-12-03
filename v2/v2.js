@@ -33,12 +33,84 @@
   }));
 
   /* ---------- Header + dock ---------- */
-  const top = $(".top"), dock = $(".dock"), start = $("#start");
+  const top = $(".top"), dock = $(".dock");
   const onScroll = () => top.classList.toggle("is-solid", scrollY > 20);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const vis = new Map();
   const dockIO = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); dock.classList.toggle("is-hidden", [...vis.values()].some(Boolean)); }, { threshold: 0.15 });
-  dockIO.observe(start); dockIO.observe($(".hero-grid"));
+  $$("#start, .hero-grid, [data-hide-dock]").forEach(el => dockIO.observe(el));
+
+  /* ---------- Text roll on buttons and nav links (after 21st.dev Text Roll / Flip Links) ---------- */
+  function setRoll(el, text) {
+    el.dataset.roll = text;
+    el.setAttribute("aria-label", text);
+    el.innerHTML = [...text].map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
+    el.classList.add("roll");
+  }
+  if (!reduce) {
+    $$(".btn > span:not(.roll), .flip").forEach(el => {
+      const t = el.textContent.trim(); if (t) setRoll(el, t);
+    });
+  }
+  const setLabel = (el, text) => (el.classList.contains("roll") ? setRoll(el, text) : (el.textContent = text));
+
+  /* ---------- Services dropdown ---------- */
+  const dd = $(".dd"), ddBtn = $(".dd-btn");
+  if (dd) {
+    const setDD = open => { dd.classList.toggle("open", open); ddBtn.setAttribute("aria-expanded", open); };
+    ddBtn.addEventListener("click", () => setDD(!dd.classList.contains("open")));
+    dd.addEventListener("mouseenter", () => matchMedia("(hover: hover)").matches && setDD(true));
+    dd.addEventListener("mouseleave", () => setDD(false));
+    dd.addEventListener("focusout", e => { if (!dd.contains(e.relatedTarget)) setDD(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setDD(false); });
+  }
+
+  /* ---------- Full-screen menu (after 21st.dev Immersive Full Screen Navigation) ---------- */
+  const burger = $(".burger"), menu = $("#menu");
+  if (burger && menu) {
+    let open = false;
+    const setMenu = v => {
+      open = v;
+      burger.setAttribute("aria-expanded", v); burger.setAttribute("aria-label", v ? "Close menu" : "Open menu");
+      document.documentElement.classList.toggle("menu-open", v);
+      if (v) { menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add("is-open"))); lenis && lenis.stop(); setTimeout(() => $("a", menu).focus({ preventScroll: true }), 350); }
+      else { menu.classList.remove("is-open"); lenis && lenis.start(); setTimeout(() => { if (!open) menu.hidden = true; }, 650); }
+    };
+    burger.addEventListener("click", () => setMenu(!open));
+    $$("a", menu).forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", e => {
+      if (!open) return;
+      if (e.key === "Escape") { setMenu(false); burger.focus(); }
+      if (e.key === "Tab") {
+        const f = [burger, ...$$("a", menu)], i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+
+  /* ---------- Cookie notice + cookieless analytics (after 21st.dev Cookie Consent) ---------- */
+  const CK = "mba-consent", ck = $(".ck");
+  const getCk = () => { try { return localStorage.getItem(CK); } catch { return null; } };
+  const loadBeacon = () => {
+    if (location.hostname !== "madebyawad.com" || $("script[data-cf-beacon]")) return;
+    const sc = document.createElement("script");
+    sc.type = "module"; sc.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    sc.dataset.cfBeacon = JSON.stringify({ token: "2cef708675b642ef9906dec54b81d44f" });
+    document.body.appendChild(sc);
+  };
+  if (getCk() !== "no") loadBeacon();
+  if (ck) {
+    const show = () => { ck.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => ck.classList.add("is-in"))); };
+    const hide = () => { ck.classList.remove("is-in"); setTimeout(() => (ck.hidden = true), 400); };
+    if (!getCk()) setTimeout(show, 1400);
+    $$("[data-ck]", ck).forEach(b => b.addEventListener("click", () => {
+      try { localStorage.setItem(CK, b.dataset.ck); } catch {}
+      if (b.dataset.ck === "ok") loadBeacon();
+      hide();
+    }));
+    $$(".ck-open").forEach(b => b.addEventListener("click", show));
+  }
 
   /* ---------- Reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
@@ -72,6 +144,7 @@
   const slug = n => (n.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "") || "yourbusiness").slice(0, 24);
 
   function paint() {
+    if (!demo) return;
     const t = T[trade], n = shown;
     demo.dataset.trade = trade;
     $$("[data-name]").forEach(el => (el.textContent = n));
@@ -122,6 +195,7 @@
     auto = false; clearTimeout(autoTimer);
     if (!userName) input.value = "";
   }
+  if (demo) {
   input.addEventListener("focus", stopAuto);
   input.addEventListener("input", () => {
     stopAuto();
@@ -145,6 +219,7 @@
       if (!e.isIntersecting) clearTimeout(autoTimer); else { clearTimeout(autoTimer); autoTimer = setTimeout(autoNext, 600); }
     }).observe(demo);
   } else input.value = shown;
+  }
 
   /* ---------- Scrolling screenshots ---------- */
   if (window.gsap && window.ScrollTrigger && !reduce) {
@@ -160,7 +235,7 @@
   }
 
   /* ---------- Site check ---------- */
-  const cForm = $("#check-form"), cOut = $("#check-out"), urlIn = $("#url"), urlErr = $("#url-err");
+  const cForm = $("#check-form") || document.createElement("form"), cOut = $("#check-out"), urlIn = $("#url"), urlErr = $("#url-err");
   function normUrl(v) {
     v = v.trim(); if (!v) return null;
     if (!/^https?:\/\//i.test(v)) v = "https://" + v;
@@ -220,14 +295,14 @@
     if (lastCheck) bits.push(`<b>Your current site</b>${esc(new URL(lastCheck.url).hostname)} scored ${lastCheck.score} on mobile.`);
     rc.innerHTML = bits.map(b => `<p>${b}</p>`).join("");
     const fb = $("#f-biz");
-    if (userName && !fb.dataset.touched) fb.value = userName;
+    if (fb && userName && !fb.dataset.touched) fb.value = userName;
   }
-  $("#f-biz").addEventListener("input", e => (e.target.dataset.touched = "1"));
+  const fBiz = $("#f-biz"); fBiz && fBiz.addEventListener("input", e => (e.target.dataset.touched = "1"));
   $$("[data-pick]").forEach(a => a.addEventListener("click", () => {
     const box = $(`input[name=needs][value="${a.dataset.pick}"]`); if (box) box.checked = true;
   }));
 
-  const lead = $("#lead"), status = $("#status");
+  const lead = $("#lead") || document.createElement("form"), status = $("#status");
   const setErr = (el, msg) => { const p = el.closest(".f").querySelector(".err"); if (p) p.textContent = msg; el.toggleAttribute("aria-invalid", !!msg); if (msg) el.setAttribute("aria-invalid", "true"); };
   lead.addEventListener("submit", async e => {
     e.preventDefault();
@@ -241,7 +316,7 @@
     chk(consent, consent.checked, "Check this box so I can reply.");
     if (bad) { bad.focus(); return; }
     const btn = $("button[type=submit]", lead), label = $(".btn-label", btn);
-    btn.disabled = true; label.textContent = "Sending";
+    btn.disabled = true; setLabel(label, "Sending");
     const needs = $$("input[name=needs]:checked", lead).map(c => c.value).join(", ");
     try {
       const r = await fetch(FORM_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -249,10 +324,10 @@
           phone: $("#f-phone").value.trim(), business: biz.value.trim(), type: T[trade].label, needs, message: $("#f-msg").value.trim(),
           site_check: lastCheck ? `${lastCheck.url} scored ${lastCheck.score}` : "", source: "madebyawad.com/v2" }) });
       if (!r.ok) throw 0;
-      lead.reset(); label.textContent = "Sent";
+      lead.reset(); setLabel(label, "Sent");
       status.textContent = "Thanks. I'll reply within one business day.";
     } catch {
-      btn.disabled = false; label.textContent = "Send my project";
+      btn.disabled = false; setLabel(label, "Send my project");
       status.textContent = "That didn't go through. Call (689) 219-1284 or email samir@madebyawad.com.";
     }
   });
