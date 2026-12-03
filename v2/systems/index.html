@@ -70,6 +70,38 @@
     </div>
   </section>
 
+  <section class="ex" id="example">
+    <div class="wrap">
+      <h2 class="h2 rv">Try it. Send yourself a lead.</h2>
+      <p class="lede rv">A small working version of the systems I build. It runs in your browser with made-up names, so nothing gets sent to anyone.</p>
+      <div class="crm rv" id="crm">
+        <form class="crm-form" id="crm-form" autocomplete="off">
+          <p class="crm-h">A customer fills out your form</p>
+          <label>Their name<input name="n" type="text" maxlength="28" placeholder="Jordan Reyes"></label>
+          <label>They need<select name="need"><option>a quote</option><option>an appointment</option><option>a call back</option></select></label>
+          <label>They found you on<select name="src"><option>Google</option><option>Instagram</option><option>A referral</option><option>Your website</option></select></label>
+          <button class="btn" type="submit"><span>Send the form</span><svg><use href="#i-arrow"/></svg></button>
+          <button class="btn btn-line" type="button" id="crm-skip"><span>Skip ahead 3 days</span></button>
+        </form>
+        <div class="crm-main">
+          <dl class="crm-stats">
+            <div><dt>Leads</dt><dd id="s-leads">3</dd></div>
+            <div><dt>Reply time</dt><dd>4 sec</dd></div>
+            <div><dt>Booked</dt><dd id="s-booked">67%</dd></div>
+            <div><dt>Top source</dt><dd id="s-src">Google</dd></div>
+          </dl>
+          <div class="crm-cols">
+            <div class="crm-col" data-stage="new"><p>New <span class="crm-count">0</span></p><ul class="crm-list"></ul></div>
+            <div class="crm-col" data-stage="contacted"><p>Contacted <span class="crm-count">0</span></p><ul class="crm-list"></ul></div>
+            <div class="crm-col" data-stage="booked"><p>Booked <span class="crm-count">0</span></p><ul class="crm-list"></ul></div>
+            <div class="crm-col" data-stage="won"><p>Won <span class="crm-count">0</span></p><ul class="crm-list"></ul></div>
+          </div>
+          <p class="crm-h">What the system did</p>
+          <ol class="crm-log" id="crm-log" aria-live="polite"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="built">
     <div class="wrap built-grid">
       <h2 class="h2 rv">Systems I've built.</h2>
@@ -137,5 +169,6 @@
 <script src="/js/vendor/lenis.min.js"></script>
 <script src="/v2/v2.js"></script>
 <script src="/v2/lanyard.js"></script>
+<script src="/v2/demos.js"></script>
 </body>
 </html>

@@ -486,3 +486,76 @@ html { overscroll-behavior-x: none; }
 body { position: relative; width: 100%; max-width: 100vw; touch-action: pan-y pinch-zoom; }
 main, footer, section { max-width: 100vw; overflow-x: clip; }
 .lanyard, .case-media, .demo-wrap { overflow-x: clip; }
+
+/* Service examples */
+.ex { padding: var(--sy) 0; border-top: 1px solid var(--line); }
+.ex-2 { padding-top: 0; border-top: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.crm { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; margin-top: 48px; }
+.crm-form, .crm-main, .rc-form { padding: 24px; border-radius: 22px; background: var(--ink-2); box-shadow: 0 0 0 1px var(--line); }
+.crm-form { display: flex; flex-direction: column; gap: 14px; align-self: start; }
+.crm-form label, .rc-form label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; font-weight: 700; }
+.crm-form input, .crm-form select, .rc-form input { width: 100%; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--ink-3); color: var(--paper); font: 500 16px var(--sans); -webkit-appearance: none; appearance: none; }
+.crm-form select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.crm-form input:focus, .crm-form select:focus, .rc-form input:focus { outline: 0; border-color: var(--orange); }
+.crm-form .btn { width: 100%; justify-content: space-between; }
+.crm-form .btn-line { justify-content: center; }
+.crm-form .btn[disabled] { opacity: .5; pointer-events: none; }
+.crm-h { font-weight: 700; font-size: 15px; }
+.crm-main .crm-h { margin-top: 22px; margin-bottom: 10px; }
+.crm-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 16px; }
+.crm-stats div { padding: 12px 14px; border-radius: 14px; background: var(--ink-3); }
+.crm-stats dt { font-size: 12.5px; color: var(--muted); }
+.crm-stats dd { margin: 2px 0 0; font-weight: 700; font-size: 20px; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crm-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.crm-col { padding: 10px; border-radius: 14px; background: rgba(242,239,232,.03); box-shadow: inset 0 0 0 1px var(--line); min-height: 150px; }
+.crm-col > p { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); padding: 2px 4px 8px; }
+.crm-list { display: grid; gap: 8px; }
+.crm-card { padding: 10px 11px; border-radius: 10px; background: var(--paper); color: var(--ink); font-size: 13px; line-height: 1.35; }
+.crm-card.fresh { animation: pop .6s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+.crm-card strong { display: block; font-size: 14px; }
+.crm-card span { display: block; color: rgba(13,13,12,.6); }
+.crm-card em { display: block; margin-top: 4px; font-style: normal; font-weight: 700; color: #c8430f; }
+.crm-card button { margin-top: 8px; width: 100%; padding: 7px; border: 0; border-radius: 8px; background: var(--ink); color: var(--paper); font: 700 12.5px var(--sans); cursor: pointer; }
+.crm-card button:hover { background: #2a2a26; }
+.crm-log { display: grid; gap: 8px; }
+.crm-log li { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--ink-3); font-size: 14.5px; opacity: 0; transform: translateY(-6px); transition: opacity .4s, transform .5s var(--ease); }
+.crm-log li.in { opacity: 1; transform: none; }
+.crm-log time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.crm-log li.ok time { color: #5fd08a; }
+.crm-log li.warn time { color: #ffb547; }
+
+.rc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 16px; margin-top: 48px; align-items: start; }
+.rc-form { display: flex; flex-direction: column; gap: 10px; }
+.rc-form label { display: block; }
+.rc-form label:not(:first-child) { margin-top: 10px; }
+.rc-note { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+.rc-form .btn { align-self: flex-start; }
+.rc-card { padding: 36px 28px 0; border-radius: 22px; background: var(--paper); color: var(--ink); text-align: center; border-bottom: 10px solid var(--orange); }
+.rc-title { font-weight: 700; font-size: clamp(28px, 3vw, 38px); letter-spacing: -.04em; line-height: 1.05; overflow-wrap: anywhere; }
+.rc-sub { margin-top: 10px; color: rgba(13,13,12,.7); }
+.rc-qr { width: min(220px, 70%); margin: 24px auto 0; padding: 14px; background: #fff; border-radius: 12px; }
+.rc-qr svg { width: 100%; height: auto; display: block; }
+.rc-scan { padding: 14px 0 26px; font-size: 14px; color: rgba(13,13,12,.6); }
+
+.ps-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.ps-out { margin-top: 32px; }
+.ps-score { display: flex; align-items: baseline; gap: 6px; }
+.ps-score b { font-size: clamp(72px, 9vw, 120px); line-height: .9; letter-spacing: -.06em; color: var(--orange); }
+.ps-score span { color: var(--muted); font-size: 22px; font-weight: 700; }
+.ps-out p:not(.ps-score) { margin-top: 12px; color: var(--muted); max-width: 40ch; }
+.ps-out .ps-next b { color: var(--paper); }
+.ps { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ps label { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border-radius: 14px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: background .2s, box-shadow .2s; }
+.ps label:hover { box-shadow: inset 0 0 0 1px rgba(242,239,232,.35); }
+.ps input { width: 20px; height: 20px; accent-color: var(--orange); flex: none; }
+.ps label:has(input:checked) { background: var(--ink-3); }
+
+@media (max-width: 960px) {
+  .crm, .rc, .ps-grid { grid-template-columns: minmax(0, 1fr); }
+  .crm-form, .crm-main, .rc-form { padding: 18px; }
+  .crm-stats { grid-template-columns: 1fr 1fr; }
+  .crm-cols { grid-template-columns: 1fr 1fr; }
+  .crm-log li { grid-template-columns: 1fr; gap: 2px; }
+}

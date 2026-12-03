@@ -70,6 +70,51 @@
     </div>
   </section>
 
+  <section class="ex" id="example">
+    <div class="wrap">
+      <h2 class="h2 rv">Make your review card.</h2>
+      <p class="lede rv">Every profile I set up comes with a printable card like this for your counter, receipts or truck. Type your business name and try it. The QR code works.</p>
+      <div class="rc rv" id="rc">
+        <div class="rc-form">
+          <label for="rc-name">Business name</label>
+          <input id="rc-name" type="text" maxlength="40" placeholder="Bright Home Co." autocomplete="organization">
+          <label for="rc-link">Your Google review link <span class="opt">optional</span></label>
+          <input id="rc-link" type="url" inputmode="url" placeholder="https://g.page/r/..." spellcheck="false">
+          <p class="rc-note" id="rc-note"></p>
+          <button class="btn" type="button" id="rc-dl"><span>Download the card</span><svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="rc-card" aria-label="Preview of your review card">
+          <p class="rc-title" id="rc-title">Your Business</p>
+          <p class="rc-sub">Loved it? Leave us a review on Google.</p>
+          <div class="rc-qr" id="rc-qr"></div>
+          <p class="rc-scan">Point your phone camera here</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ex ex-2">
+    <div class="wrap ps-grid">
+      <div>
+        <h2 class="h2 rv">How complete is your profile?</h2>
+        <p class="lede rv">Check what your listing has today. This is the same list I work through when I set one up.</p>
+        <div class="ps-out rv" aria-live="polite"><p class="ps-score"><b id="ps-score">0</b><span>/100</span></p><p id="ps-verdict"></p><p id="ps-next" class="ps-next"></p></div>
+      </div>
+      <fieldset class="ps rv" id="ps">
+        <legend class="sr">Profile checklist</legend>
+        <label><input type="checkbox" data-w="20"><span>Verified by Google</span></label>
+        <label><input type="checkbox" data-w="15"><span>The right primary category</span></label>
+        <label><input type="checkbox" data-w="10"><span>Hours set, including holidays</span></label>
+        <label><input type="checkbox" data-w="10"><span>10 or more real photos</span></label>
+        <label><input type="checkbox" data-w="10"><span>Services listed with descriptions</span></label>
+        <label><input type="checkbox" data-w="5"><span>Website and phone match your site</span></label>
+        <label><input type="checkbox" data-w="10"><span>A review link you send customers</span></label>
+        <label><input type="checkbox" data-w="10"><span>Replies to every review</span></label>
+        <label><input type="checkbox" data-w="5"><span>A post in the last 30 days</span></label>
+        <label><input type="checkbox" data-w="5"><span>A description that says what you do and where</span></label>
+      </fieldset>
+    </div>
+  </section>
   
 
   <section class="how">
@@ -129,5 +174,7 @@
 <script src="/js/vendor/lenis.min.js"></script>
 <script src="/v2/v2.js"></script>
 <script src="/v2/lanyard.js"></script>
+<script src="/v2/vendor/qrcode.js"></script>
+<script src="/v2/demos.js"></script>
 </body>
 </html>
