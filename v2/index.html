@@ -247,7 +247,16 @@
   <!-- 6. About + process -->
   <section class="about" id="about" aria-labelledby="about-h">
     <div class="wrap about-grid">
-      <img class="about-photo rv" src="/img/samir.jpg" alt="Samir Awad" width="900" height="1200" loading="lazy" decoding="async">
+      <div class="lanyard" data-lanyard>
+        <canvas aria-hidden="true"></canvas>
+        <div class="badge" role="img" aria-label="Photo of Samir Awad on a name badge. You can drag it.">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <img src="/img/samir.jpg" alt="" width="900" height="1200" draggable="false" decoding="async">
+          <p class="badge-name">Samir Awad</p>
+          <p class="badge-role">Web designer, Orlando</p>
+          <p class="badge-foot"><span class="badge-mark">made<em>by</em>awad</span><span>Drag me</span></p>
+        </div>
+      </div>
       <div>
         <h2 class="h2 rv" id="about-h">I grew up inside small businesses.</h2>
         <p class="rv">My family ran two car washes, a restaurant and a rental car company, and I worked in all of them. I know the phone that rings during the lunch rush and the lead you forget to call back.</p>
@@ -344,5 +353,6 @@
 <script src="/js/vendor/ScrollTrigger.min.js"></script>
 <script src="/js/vendor/lenis.min.js"></script>
 <script src="/v2/v2.js"></script>
+<script src="/v2/lanyard.js"></script>
 </body>
 </html>

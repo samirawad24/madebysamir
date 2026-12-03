@@ -56,7 +56,16 @@
   </section>
   <section class="about about-page">
     <div class="wrap about-grid">
-      <img class="about-photo rv" src="/img/samir.jpg" alt="Samir Awad" width="900" height="1200" loading="lazy" decoding="async">
+      <div class="lanyard" data-lanyard>
+        <canvas aria-hidden="true"></canvas>
+        <div class="badge" role="img" aria-label="Photo of Samir Awad on a name badge. You can drag it.">
+          <span class="badge-slot" aria-hidden="true"></span>
+          <img src="/img/samir.jpg" alt="" width="900" height="1200" draggable="false" decoding="async">
+          <p class="badge-name">Samir Awad</p>
+          <p class="badge-role">Web designer, Orlando</p>
+          <p class="badge-foot"><span class="badge-mark">made<em>by</em>awad</span><span>Drag me</span></p>
+        </div>
+      </div>
       <div>
         <p class="rv">I'm Samir Awad. My family ran two car washes, a restaurant and a rental car company, and I worked in all of them. I've answered the phone during the lunch rush, chased the lead nobody called back, and closed out the register at night.</p>
         <p class="rv">That's how I build. Before any design, I ask what your customers need to know before they buy. Where are you? Are you open? What does it cost? How do I book? Answer those fast and clearly, and a visitor turns into a call.</p>
@@ -110,5 +119,6 @@
 <script src="/js/vendor/ScrollTrigger.min.js"></script>
 <script src="/js/vendor/lenis.min.js"></script>
 <script src="/v2/v2.js"></script>
+<script src="/v2/lanyard.js"></script>
 </body>
 </html>
