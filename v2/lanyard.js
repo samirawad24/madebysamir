@@ -2,6 +2,7 @@
 (() => {
   "use strict";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse = matchMedia("(pointer: coarse)").matches;
 
   document.querySelectorAll("[data-lanyard]").forEach(box => {
     const cv = box.querySelector("canvas"), ctx = cv.getContext("2d"), card = box.querySelector(".badge");
@@ -59,6 +60,7 @@
         link(pts[SEG], C, Dc, 1, drag ? 0 : C.inv);
         // keep the card inside the box sideways
         C.x = Math.max(CW * 0.3, Math.min(W - CW * 0.3, C.x));
+        C.y = Math.max(CH * 0.3, Math.min(H - CH * 0.45, C.y));
       }
     }
 
@@ -124,26 +126,35 @@
     addEventListener("scroll", () => {
       const dy = Math.max(-70, Math.min(70, scrollY - lastScroll)); lastScroll = scrollY;
       if (!visible || reduce || !pts.length) return;
-      for (let i = 1; i <= SEG; i++) pts[i].py -= dy * 0.18 * (i / SEG);
-      C.py -= dy * 0.22; C.px += dy * 0.06;
+      const k = coarse ? 0.35 : 1;
+      for (let i = 1; i <= SEG; i++) pts[i].py -= dy * 0.18 * k * (i / SEG);
+      C.py -= dy * 0.22 * k; C.px += dy * 0.06 * k;
     }, { passive: true });
 
     // Drag
     const local = e => { const r = box.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-    card.addEventListener("pointerdown", e => {
-      if (reduce) return;
-      e.preventDefault();
-      card.setPointerCapture(e.pointerId);
+    let pending = null;
+    const begin = e => {
       const p = local(e);
       drag = { pt: C, ox: C.x - p.x, oy: C.y - p.y, tx: C.x, ty: C.y };
       card.classList.add("is-drag"); start();
+    };
+    card.addEventListener("pointerdown", e => {
+      if (reduce) return;
+      if (e.pointerType === "mouse") { e.preventDefault(); card.setPointerCapture(e.pointerId); begin(e); }
+      else pending = { id: e.pointerId, x: e.clientX, y: e.clientY };
     });
     card.addEventListener("pointermove", e => {
+      if (pending && !drag) {
+        const dx = e.clientX - pending.x, dy = e.clientY - pending.y;
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { try { card.setPointerCapture(e.pointerId); } catch {} begin(e); pending = null; }
+        return;
+      }
       if (!drag) return;
       const p = local(e);
       drag.tx = Math.max(0, Math.min(W, p.x + drag.ox)); drag.ty = Math.max(0, Math.min(H + 120, p.y + drag.oy));
     });
-    const end = () => { if (!drag) return; drag = null; card.classList.remove("is-drag"); };
+    const end = () => { pending = null; if (!drag) return; drag = null; card.classList.remove("is-drag"); };
     card.addEventListener("pointerup", end); card.addEventListener("pointercancel", end);
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); C.px -= 26; start(); }
@@ -161,7 +172,7 @@
     };
     const img = card.querySelector("img");
     if (img.complete) boot(); else { img.addEventListener("load", boot, { once: true }); img.addEventListener("error", boot, { once: true }); }
-    let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { measure(); draw(); }, 120); });
+    let rz, lastW = innerWidth; addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { measure(); draw(); }, 120); });
     document.fonts && document.fonts.ready.then(() => pts.length && draw());
   });
 })();
