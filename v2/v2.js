@@ -118,22 +118,22 @@
 
   /* ---------- Live demo site ---------- */
   const T = {
-    restaurant: { links: ["Menu","Catering","Visit"], label: "Restaurant", sample: "Rosa's Kitchen", call: "Call", kick: "Family kitchen in Orlando", h: "Come hungry.",
+    restaurant: { img: "/img/demo/restaurant.webp", widget: `<div class="w-stick"><b>Ready</b><span>in 20 min</span></div>`, links: ["Menu","Catering","Visit"], label: "Restaurant", sample: "Rosa's Kitchen", call: "Call", kick: "Family kitchen in Orlando", h: "Come hungry.",
       sub: n => `Cooked fresh every day at ${n}. Order pickup in two taps or grab a table tonight.`, cta: "Order pickup", cta2: "See the menu",
-      row: [["Lunch specials", "from $11"], ["Catering", "10 to 200 people"], ["Family nights", "Tuesdays"]], hours: "Open today 11am to 10pm" },
-    contractor: { links: ["Services","Projects","Reviews"], label: "Contractor", sample: "Hill Roofing", call: "Free estimate", kick: "Licensed and insured in Central Florida", h: "Built right the first time.",
+      row: [["Pollo a la brasa", "$14"], ["Lomo saltado", "$18"], ["Tres leches", "$7"]], hours: "Open today 11am to 10pm" },
+    contractor: { img: "/img/demo/contractor.webp", widget: `<div class="w-est"><label><small>Zip code</small><span>32801</span></label><label><small>Project</small><span>Roof repair</span></label><span class="w-go">Get my estimate</span></div>`, links: ["Services","Projects","Reviews"], label: "Contractor", sample: "Hill Roofing", call: "Free estimate", kick: "Licensed and insured in Central Florida", h: "Built right the first time.",
       sub: n => `${n} handles roofs, remodels and repairs. Send a photo of the job and get a price within 48 hours.`, cta: "Get an estimate", cta2: "See our work",
       row: [["Roofing", "repair and replace"], ["Remodels", "kitchens and baths"], ["Financing", "for bigger jobs"]], hours: "Mon to Sat, 7am to 6pm" },
-    salon: { links: ["Services","Team","Prices"], label: "Salon", sample: "Studio Nine", call: "Book", kick: "Hair, color and nails", h: "Your chair is ready.",
+    salon: { img: "/img/demo/salon.webp", widget: `<div class="w-slots"><small>Next openings</small><div><span class="on">Today 2:30</span><span>Today 4:00</span><span>Fri 10:15</span></div></div>`, links: ["Services","Team","Prices"], label: "Salon", sample: "Studio Nine", call: "Book", kick: "Hair, color and nails", h: "Your chair is ready.",
       sub: n => `Pick a time at ${n} and you're booked. You get a reminder the day before.`, cta: "Book a time", cta2: "Prices",
       row: [["Today", "2:30 pm"], ["Today", "4:00 pm"], ["Tomorrow", "10:15 am"]], slots: true, hours: "Tue to Sun, 9am to 7pm" },
-    cleaning: { links: ["Services","Prices","Areas"], label: "Cleaning", sample: "Bright Home Co.", call: "Call", kick: "Homes and offices", h: "Come home to clean.",
+    cleaning: { img: "/img/demo/cleaning.webp", widget: `<div class="w-calc"><small>Instant price</small><p><span>Bedrooms</span><i>-</i><b>3</b><i>+</i></p><p><span>Bathrooms</span><i>-</i><b>2</b><i>+</i></p><div class="w-total"><span>Your price</span><b>$165</b></div></div>`, links: ["Services","Prices","Areas"], label: "Cleaning", sample: "Bright Home Co.", call: "Call", kick: "Homes and offices", h: "Come home to clean.",
       sub: n => `${n} cleans on your schedule. See your price before you book, no phone tag.`, cta: "See my price", cta2: "How it works",
       row: [["3 bed, 2 bath", "$165"], ["Deep clean", "from $240"], ["Move out", "from $290"]], hours: "Booking 7 days a week" },
-    auto: { links: ["Services","Prices","Visit"], label: "Auto shop", sample: "Mike's Garage", call: "Call", kick: "Brakes, tires, oil and diagnostics", h: "Back on the road today.",
+    auto: { img: "/img/demo/auto.webp", widget: `<div class="w-price"><p><span>Oil change</span><b>$49</b></p><p><span>Brake check</span><b>Free</b></p><p><span>Diagnostics</span><b>$89</b></p><p><span>Tire rotation</span><b>$25</b></p></div>`, links: ["Services","Prices","Visit"], label: "Auto shop", sample: "Mike's Garage", call: "Call", kick: "Brakes, tires, oil and diagnostics", h: "Back on the road today.",
       sub: n => `Know the price at ${n} before any work starts. Most repairs done the same day.`, cta: "Book service", cta2: "Prices",
       row: [["Oil change", "from $49"], ["Brake check", "free"], ["Tires", "same day"]], hours: "Mon to Fri, 8am to 6pm" },
-    office: { links: ["Services","About","Contact"], label: "Office", sample: "Vega Tax Group", call: "Book a call", kick: "Taxes, insurance and planning", h: "Advice you can act on.",
+    office: { img: "/img/demo/office.webp", widget: `<div class="w-cal"><small>Book a free 15-minute call</small><div class="w-days"><span>Mon<b>8</b></span><span class="on">Tue<b>9</b></span><span>Wed<b>10</b></span><span>Thu<b>11</b></span></div><div class="w-times"><span>9:00</span><span class="on">10:30</span><span>2:00</span></div></div>`, links: ["Services","About","Contact"], label: "Office", sample: "Vega Tax Group", call: "Book a call", kick: "Taxes, insurance and planning", h: "Advice you can act on.",
       sub: n => `${n} helps families and small businesses plan ahead. Start with a free 15-minute call.`, cta: "Book a free call", cta2: "Services",
       row: [["Free call", "15 minutes"], ["Se habla", "español"], ["Evenings", "by appointment"]], hours: "Mon to Fri, 9am to 6pm" }
   };
@@ -152,7 +152,9 @@
     const f = k => $(`[data-f="${k}"]`, demo);
     $(".d-links", demo).innerHTML = t.links.map(l => `<span>${l}</span>`).join("");
     f("call").textContent = t.call; f("kick").textContent = t.kick; f("h").textContent = t.h;
-    f("sub").textContent = t.sub(n); f("cta").textContent = t.cta; f("cta2").textContent = t.cta2; f("hours").textContent = t.hours;
+    f("sub").textContent = t.sub(n).replace(/../g, "."); f("cta").textContent = t.cta; f("cta2").textContent = t.cta2; f("hours").textContent = t.hours;
+    const im = $("[data-img]", demo); if (!im.src.endsWith(t.img)) im.src = t.img;
+    f("widget").innerHTML = t.widget;
     const row = f("row");
     row.className = "d-row b" + (t.slots ? " slots" : "");
     row.innerHTML = t.row.map(([a, b]) => `<li>${t.slots ? `${a}<br>${b}` : `<b>${a}</b>${b}`}</li>`).join("");
@@ -196,6 +198,7 @@
     if (!userName) input.value = "";
   }
   if (demo) {
+  addEventListener("load", () => setTimeout(() => Object.values(T).forEach(t => { const i = new Image(); i.src = t.img; }), 400));
   input.addEventListener("focus", stopAuto);
   input.addEventListener("input", () => {
     stopAuto();
