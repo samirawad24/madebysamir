@@ -16,10 +16,14 @@
     function measure() {
       const r = box.getBoundingClientRect();
       const oldX = anchor.x;
-      W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       CW = card.offsetWidth; CH = card.offsetHeight;
-      L = Math.max(14, (H - CH - 40) / SEG);
+      const small = innerWidth < 960, lift = small ? 0 : parseFloat(getComputedStyle(box).marginTop) * -1 || 0;
+      const strap = (small ? 90 : 60) + lift;
+      L = strap / SEG;
+      H = Math.round(strap + GAP + CH + 30);
+      box.style.height = H + "px";
+      W = r.width; dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       Dc = GAP + CH / 2;
       anchor.x = W / 2; anchor.y = 0;
       if (pts.length) { const dx = anchor.x - oldX; pts.forEach(p => { p.x += dx; p.px += dx; }); C.x += dx; C.px += dx; pts[0].x = pts[0].px = anchor.x; }

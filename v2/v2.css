@@ -450,7 +450,7 @@ svg { width: 1em; height: 1em; flex: none; }
 }
 
 /* Lanyard badge (physics in v2.js) */
-.lanyard { --lift: var(--sy); position: relative; height: 660px; margin-top: calc(var(--lift) * -1); }
+.lanyard { --lift: var(--sy); position: relative; height: 520px; margin-top: calc(var(--lift) * -1); }
 .about-page .lanyard { --lift: 48px; }
 .lanyard canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .badge { position: absolute; left: 0; top: 0; width: 240px; padding: 12px 12px 14px; border-radius: 18px; background: var(--paper); color: var(--ink);
@@ -464,7 +464,16 @@ svg { width: 1em; height: 1em; flex: none; }
 .badge-foot { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(13,13,12,.12); font-size: 12px; color: rgba(13,13,12,.55); }
 .badge-mark { font-weight: 700; font-size: 14px; letter-spacing: -.04em; color: var(--ink); }
 .badge-mark em { color: var(--orange); font-style: italic; }
-@media (max-width: 960px) { .lanyard { height: 540px; } }
+@media (max-width: 960px) {
+  .lanyard { --lift: 0px; height: 380px; margin-bottom: 8px; }
+  .badge { width: 184px; padding: 9px 9px 11px; border-radius: 14px; }
+  .badge img { width: 166px; height: 196px; border-radius: 8px; }
+  .badge-slot { width: 34px; height: 6px; margin-bottom: 8px; }
+  .lanyard .badge .badge-name { margin-top: 9px; font-size: 18px; }
+  .lanyard .badge .badge-role { font-size: 12.5px; }
+  .lanyard .badge .badge-foot { margin-top: 9px; padding-top: 7px; font-size: 11px; }
+  .badge-mark { font-size: 12px; }
+}
 .lanyard .badge p { margin: 0; max-width: none; }
 .lanyard .badge .badge-name { margin-top: 12px; color: var(--ink); font-size: 22px; }
 .lanyard .badge .badge-role { margin-top: 2px; color: rgba(13,13,12,.62); font-size: 14px; }
